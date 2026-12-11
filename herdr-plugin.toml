@@ -1,0 +1,32 @@
+id = "pavelzag.ricochet"
+name = "Ricochet"
+version = "0.1.0"
+min_herdr_version = "0.7.0"
+description = "Ricochet — a 60 FPS arcade brick-breaker game inside a Herdr pane"
+platforms = ["linux", "macos", "windows"]
+
+[[build]]
+command = ["go", "build", "-o", "herdr-ricochet", "."]
+
+[[panes]]
+id = "play"
+title = "Ricochet"
+description = "Play Ricochet in a floating popup"
+placement = "popup"
+width = 52
+height = "90%"
+command = ["./herdr-ricochet"]
+
+[[panes]]
+id = "play-split"
+title = "Ricochet"
+description = "Play Ricochet in a split pane"
+placement = "split"
+command = ["./herdr-ricochet"]
+
+[[actions]]
+id = "open"
+title = "Play Ricochet"
+description = "Open the Ricochet popup game"
+contexts = ["global", "workspace", "tab", "pane"]
+command = ["./herdr-ricochet", "--open"]
